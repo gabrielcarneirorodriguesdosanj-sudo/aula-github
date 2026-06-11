@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Jogos</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+button {
+    padding: 10px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px slateblue;
+    padding: 10px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    border: 1px springgreen;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    box-shadow: gold;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Jogos</h1>
+
+<button onclick="mostrarTabela()">Mostrar Tabela</button>
+<button onclick="mostrarCards()">Mostrar Cards</button>
+
+<div id="conteudo"></div>
+
+<script>
+let jogos = [];
+
+fetch("/jogos")
+    .then(res => res.json())
+    .then(data => {
+        jogos = data;
+        mostrarTabela();
+    });
+
+function mostrarTabela() {
+    let html = `
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Gênero</th>
+                <th>Ano</th>
+            </tr>
+    `;
+
+    jogos.forEach(jogo => {
+        html += `
+            <tr>
+                <td>${jogo.id}</td>
+                <td>${jogo.nome}</td>
+                <td>${jogo.genero}</td>
+                <td>${jogo.ano}</td>
+            </tr>
+        `;
+    });
+
+    html += "</table>";
+
+    document.getElementById("conteudo").innerHTML = html;
+}
+
+function mostrarCards() {
+    let html = '<div class="cards">';
+
+    jogos.forEach(jogo => {
+        html += `
+            <div class="card">
+                <h3>${jogo.nome}</h3>
+                <p><strong>ID:</strong> ${jogo.id}</p>
+                <p><strong>Gênero:</strong> ${jogo.genero}</p>
+                <p><strong>Ano:</strong> ${jogo.ano}</p>
+            </div>
+        `;
+    });
+
+    html += "</div>";
+
+    document.getElementById("conteudo").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
